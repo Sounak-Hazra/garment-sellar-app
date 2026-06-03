@@ -50,7 +50,7 @@ export default function Home() {
 
   return (
     <>
-      <Suspense>
+     
         <HomePage
           sideBarData={sideBarData}
           categories={categories}
@@ -68,7 +68,7 @@ export default function Home() {
           setTotalPrice={setTotalPrice}
           setLoading={setLoading}
         />
-      </Suspense>
+      {/* </Suspense> */}
     </>
   );
 }

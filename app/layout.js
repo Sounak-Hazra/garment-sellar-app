@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import { CartProvider } from "./context/CartContext";
 import QueryProvider from "./provider/query";
 import { Atkinson_Hyperlegible } from "next/font/google";
+import { Suspense } from "react";
 
 
 const atkinson = Atkinson_Hyperlegible({
@@ -58,7 +59,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={atkinson.variable} nighteye="disabled">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <QueryProvider>
-
+           <Suspense>
           <CartProvider>
             {children}
           </CartProvider>
@@ -71,6 +72,7 @@ export default function RootLayout({ children }) {
               className: "text-sm font-medium",
             }}
           />
+          </Suspense>
         </QueryProvider>
       </body>
     </html>
