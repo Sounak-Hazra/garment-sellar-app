@@ -1,52 +1,62 @@
-import * as React from "react"
+"use client";
+import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-} from "@/components/ui/carousel"
-import SmallProductCard from "./ProductCardSmall"
-import { motion } from "framer-motion"
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import SmallProductCard from "./ProductCardSmall";
+import { motion } from "framer-motion";
 
 export function CarouselSize({ items }) {
   return (
-    <section className="relative">
-
-      {/* Soft rail background */}
-      <div className="absolute inset-0 bg-[var(--bg-tertiary)] rounded-xl opacity-60" />
-
-      <div className="relative py-6 md:py-8">
-        <Carousel opts={{ align: "start" }} className="w-full">
-          <CarouselContent className="px-4 md:px-6">
-
-            {items?.map((item, index) => (
-              <CarouselItem
-                key={index}
-                className="basis-[70%] sm:basis-[45%] md:basis-[28%] lg:basis-[22%] px-2"
+    <div className="relative">
+      <Carousel
+        opts={{ align: "start", dragFree: true }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-3">
+          {items?.map((item, index) => (
+            <CarouselItem
+              key={index}
+              className="pl-3 basis-[72%] sm:basis-[44%] md:basis-[30%] lg:basis-[23%]"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.04 }}
+                className="h-full rounded-2xl border border-[var(--border-light)] bg-[var(--bg-secondary)] overflow-hidden hover:border-[var(--border-mid)] hover:shadow-lg transition-all duration-200"
               >
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                  className="
-                    h-full
-                    rounded-xl
-                    border
-                    border-[var(--border-light)]
-                    bg-[var(--bg-secondary)]
-                    shadow-[var(--shadow-soft)]
-                    hover:shadow-[var(--shadow-medium)]
-                    transition-shadow
-                  "
-                >
-                  <SmallProductCard item={item} />
-                </motion.div>
-              </CarouselItem>
-            ))}
+                <SmallProductCard item={item} />
+              </motion.div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
 
-          </CarouselContent>
-        </Carousel>
-      </div>
-    </section>
-  )
+        {/* Navigation arrows — positioned outside the overflow */}
+        <CarouselPrevious className="
+          -left-4 top-1/2 -translate-y-1/2
+          w-9 h-9 rounded-full
+          bg-[var(--bg-main)] border-2 border-[var(--border-mid)]
+          text-[var(--text-main)] shadow-md
+          hover:bg-[var(--text-main)] hover:text-[var(--bg-main)] hover:border-[var(--text-main)]
+          transition-all duration-200
+          disabled:opacity-30
+        " />
+        <CarouselNext className="
+          -right-4 top-1/2 -translate-y-1/2
+          w-9 h-9 rounded-full
+          bg-[var(--bg-main)] border-2 border-[var(--border-mid)]
+          text-[var(--text-main)] shadow-md
+          hover:bg-[var(--text-main)] hover:text-[var(--bg-main)] hover:border-[var(--text-main)]
+          transition-all duration-200
+          disabled:opacity-30
+        " />
+      </Carousel>
+    </div>
+  );
 }
