@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://soulstich.store
+
+# Sitemaps
+Sitemap: https://soulstich.store/sitemap.xml
